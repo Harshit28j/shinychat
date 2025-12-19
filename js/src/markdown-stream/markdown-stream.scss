@@ -2,12 +2,18 @@
 
 /* Code highlighting (for both light and dark mode) */
 @include highlight_styles.atom_one_light;
+
 [data-bs-theme="dark"] {
   @include highlight_styles.atom_one_dark;
 }
 
 shiny-markdown-stream {
   display: block;
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /*
@@ -26,7 +32,7 @@ pre:has(.code-copy-button) {
   margin-right: 5px;
   background-color: transparent;
 
-  > .bi {
+  >.bi {
     display: flex;
     gap: 0.25em;
 
@@ -42,13 +48,13 @@ pre:has(.code-copy-button) {
 }
 
 .code-copy-button-checked {
-  > .bi::before {
+  >.bi::before {
     content: "Copied!";
     font-size: 0.75em;
     vertical-align: 0.25em;
   }
 
-  > .bi::after {
+  >.bi::after {
     mask-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>');
     background-color: var(--bs-success, #198754);
   }
@@ -59,10 +65,12 @@ pre:has(.code-copy-button) {
     transform: scale(1);
     opacity: 1;
   }
+
   50% {
     transform: scale(0.4);
     opacity: 0.4;
   }
+
   100% {
     transform: scale(1);
     opacity: 1;
